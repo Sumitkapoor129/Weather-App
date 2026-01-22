@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+   <div class="pop hidden">
+        <div class="box ">
+            <!-- <div class="cross">X</div> -->
+            <div class="pop-message">City Not Found</div>
+            <div class="">
+            <button class="pop-buttons retry-btn">OK</button>
+            </div>
+        </div>
+    </div>
+    <div class="weather-app">
+        <!-- Search -->
+        <div class="search-box">
+            <input type="text" placeholder="Search city or place" class="in">
+            <button class="search">🔍</button>
+        </div>
+
+        <!-- Current Weather -->
+        <div class="weather-main">
+            <div class="location">New Delhi, IN</div>
+            <div class="temperature">28°C</div>
+            <div class="condition">Sunny</div>
+            <div class="icon">☀️</div>
+        </div>
+
+        <!-- Extra Details -->
+        <div class="weather-details">
+            <div class="detail-card">
+                <span>Humidity</span>
+                <strong class="humidity">45%</strong>
+            </div>
+            <div class="detail-card">
+                <span>Wind</span>
+                <strong class="wind">12 km/h</strong>
+            </div>
+            <div class="detail-card">
+                <span>Pressure</span>
+                <strong class="pressure">30°C</strong>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
