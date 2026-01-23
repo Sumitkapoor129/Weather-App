@@ -11,6 +11,8 @@ const pressure=document.querySelector(".pressure");
 const input=document.querySelector(".in");
 const search=document.querySelector(".search");
 const pop_up=document.querySelector(".pop")
+const ok=document.querySelector(".retry-btn");
+const home=document.querySelector(".live");
 
 navigator.geolocation.getCurrentPosition(
   (position) => {
@@ -41,9 +43,14 @@ fetch(`https://api.weatherapi.com/v1/current.json?key=82ccb930e7e44635abb1554152
 }
 function getweatherbycity(city_){
 try {
-  fetch(`https://api.weatherapi.com/v1/current.json?key=82ccb930e7e44635abb155415262201&q=${city_}&aqi=no`).then(res=>res.json()).then(data=>{
+  fetch(`https://api.weatherapi.com/v1/current.json?key=82ccb930e7e44635abb155415262201&q=${city_}&aqi=no`).then(res=>{
+    if(!res.ok){
+        pop_up.classList.toggle("hidden");
+        return
+    }
+    return res.json()})
+    .then(data=>{
     console.log(data);
-    
     city.textContent=data.location.name +","+data.location.country
     temp.textContent=Math.floor(data.current.feelslike_c)+"°C"
     if(data.current.is_day==0){icon.textContent="🌙";}
@@ -68,4 +75,10 @@ search.addEventListener("click",(e)=>{
   getweatherbycity(val);
 })
 
+ok.addEventListener("click",()=>{
+    pop_up.classList.toggle("hidden");
+})
 
+home.addEventListener("click",()=>{ 
+  getweather(lat,lng);
+})
